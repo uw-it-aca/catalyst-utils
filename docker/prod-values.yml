@@ -6,6 +6,17 @@ gateway:
     - catalyst.washington.edu
     - catalysttools.washington.edu
     - solstice.uw.edu
+  paths:
+    - type: Exact
+      value: /
+    - type: Exact
+      value: /metrics
+    - value: /api/v1/survey
+    - value: /static/catalyst_utils
+    - value: /saml
+    - value: /support
+    - value: /restclients
+    - value: /persistent_message
   redirectToFirstHostname: true
   maxRequestSize: 6e+7
   rateLimit:
