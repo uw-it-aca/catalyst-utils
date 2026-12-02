@@ -6,6 +6,7 @@ gateway:
     - catalyst.washington.edu
     - catalysttools.washington.edu
     - solstice.uw.edu
+  redirectToFirstHostname: true
   paths:
     - type: Exact
       value: /
@@ -17,12 +18,20 @@ gateway:
     - value: /support
     - value: /restclients
     - value: /persistent_message
-  redirectToFirstHostname: true
   maxRequestSize: 6e+7
   rateLimit:
     tokens: 10
     tokensPerFill: 10
     fillInterval: 1s
+proxyServer:
+  enabled: true
+  locations: |
+    location /catalyst_utils/static/ {
+      alias /static/;
+      expires 1y;
+      add_header Cache-Control "public, immutable";
+      access_log off;
+    }
 lifecycle:
   enabled: true
   preStop:
