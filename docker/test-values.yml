@@ -19,12 +19,13 @@ gateway:
     fillInterval: 1s
 proxyServer:
   enabled: true
-  serverSettings: |-
-    proxy_read_timeout 300s;
-    charset utf-8;
-    underscores_in_headers on;
-    port_in_redirect off;
-    client_max_body_size 2G;
+  locations: |
+    location /catalyst_utils/static/ {
+      alias /static/;
+      expires 1y;
+      add_header Cache-Control "public, immutable";
+      access_log off;
+    }
 lifecycle:
   enabled: true
   preStop:
