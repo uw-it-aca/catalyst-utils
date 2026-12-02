@@ -2,17 +2,6 @@ gateway:
   enabled: true
   hostnames:
     - test.catalyst.uw.edu
-  paths:
-    - type: Exact
-      value: /
-    - type: Exact
-      value: /metrics
-    - value: /api/v1/survey
-    - value: /static/catalyst_utils
-    - value: /saml
-    - value: /support
-    - value: /restclients
-    - value: /persistent_message
   rateLimit:
     tokens: 10
     tokensPerFill: 10
