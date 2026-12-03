@@ -13,7 +13,7 @@ gateway:
     - type: Exact
       value: /metrics
     - value: /api/v1/survey
-    - value: /static/catalyst_utils
+    - value: /static
     - value: /saml
     - value: /support
     - value: /restclients
