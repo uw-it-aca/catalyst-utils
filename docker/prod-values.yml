@@ -26,7 +26,7 @@ gateway:
 proxyServer:
   enabled: true
   locations: |
-    location /catalyst_utils/static/ {
+    location /static/ {
       alias /static/;
       expires 1y;
       add_header Cache-Control "public, immutable";
