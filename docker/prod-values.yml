@@ -16,8 +16,8 @@ gateway:
     - value: /static
     - value: /saml
     - value: /support
-    - value: /restclients
-    - value: /persistent_message
+    - value: /restclientsview
+    - value: /persistent_messagemanage
   maxRequestSize: 6e+7
   rateLimit:
     tokens: 10
