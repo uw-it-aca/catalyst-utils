@@ -8,10 +8,12 @@ INSTALLED_APPS += [
     'userservice',
     'persistent_message',
     'rc_django',
+    'django_user_agents',
 ]
 
 MIDDLEWARE += [
     'userservice.user.UserServiceMiddleware',
+    'django_user_agents.middleware.UserAgentMiddleware',
 ]
 
 TEMPLATES[0]['OPTIONS']['context_processors'] += [
@@ -55,8 +57,10 @@ USERSERVICE_OVERRIDE_AUTH_MODULE = 'catalyst_utils.views.can_override_user'
 RESTCLIENTS_ADMIN_AUTH_MODULE = 'catalyst_utils.views.can_proxy_restclient'
 PERSISTENT_MESSAGE_AUTH_MODULE = 'catalyst_utils.views.can_manage_persistent_messages'
 
+SUPPORTTOOLS_VUE_ENABLED = True
 SUPPORTTOOLS_PARENT_APP = 'Catalyst'
 SUPPORTTOOLS_PARENT_APP_URL = '/'
+SUPPORTTOOLS_VIEW_REGISTRY = []
 
 GRADEBOOK_RETENTION_YEARS = 5
 CURRENT_USER_GROUP = 'u_acadev_catalyst_current-users'

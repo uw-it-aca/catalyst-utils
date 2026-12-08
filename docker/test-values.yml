@@ -11,8 +11,8 @@ gateway:
     - value: /static
     - value: /saml
     - value: /support
-    - value: /restclients
-    - value: /persistent_message
+    - value: /restclientsview
+    - value: /persistent_messagemanage
   rateLimit:
     tokens: 10
     tokensPerFill: 10
