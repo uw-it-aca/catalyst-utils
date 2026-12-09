@@ -16,7 +16,6 @@ gateway:
     - value: /static
     - value: /saml
     - value: /support
-    - value: /restclientsview
     - value: /persistent_messagemanage
   maxRequestSize: 6e+7
   rateLimit:

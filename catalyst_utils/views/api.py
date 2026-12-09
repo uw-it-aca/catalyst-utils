@@ -68,6 +68,10 @@ class SurveyList(APIView):
             admin_surveys = Survey.objects.by_administrator(self.person)
         except Person.DoesNotExist:
             return self.json_response(status=204)
+        except Exception as ex:
+            logger.error(
+                f'Error getting surveys for {UserService().get_user()}: {ex}')
+            return self.json_response(status=500)
 
         data = {
             'owned_surveys': self.sorted_tools(
