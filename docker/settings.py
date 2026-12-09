@@ -7,7 +7,6 @@ INSTALLED_APPS += [
     'supporttools',
     'userservice',
     'persistent_message',
-    'rc_django',
     'django_user_agents',
 ]
 
