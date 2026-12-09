@@ -3,7 +3,7 @@
 
 
 import re
-from datetime import datetime
+from datetime import UTC, datetime
 from logging import getLogger
 
 from dateutil.relativedelta import relativedelta
@@ -564,7 +564,7 @@ class Survey(models.Model):
         }
 
     def update_attr(self):
-        data = {'last_updated': datetime.now(timezone.utc)}
+        data = {'last_updated': datetime.now(UTC)}
         try:
             data.update(get_survey_attr(self))
             data['update_status'] = 200
@@ -593,7 +593,7 @@ class Survey(models.Model):
             self.surveyattr.export_status = ex.status
             logger.info(f'Survey export failed: {ex}')
 
-        self.surveyattr.last_exported = datetime.now(timezone.utc)
+        self.surveyattr.last_exported = datetime.now(UTC)
         self.surveyattr.job_id = None
         self.surveyattr.save()
 
@@ -718,7 +718,7 @@ class Gradebook(models.Model):
             data = {'update_status': ex.status}
             logger.info(f'Gradebook update failed: {ex}')
 
-        data['last_updated'] = datetime.now(timezone.utc)
+        data['last_updated'] = datetime.now(UTC)
         attr, created = GradebookAttr.objects.update_or_create(
             gradebook=self, defaults=data)
         if created:
@@ -733,7 +733,7 @@ class Gradebook(models.Model):
             self.gradebookattr.export_status = ex.status
             logger.info(f'Gradebook export failed: {ex}')
 
-        self.gradebookattr.last_exported = datetime.now(timezone.utc)
+        self.gradebookattr.last_exported = datetime.now(UTC)
         self.gradebookattr.save()
 
     @staticmethod
