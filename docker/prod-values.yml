@@ -16,7 +16,7 @@ gateway:
     - value: /static
     - value: /saml
     - value: /support
-    - value: /persistent_messagemanage
+    - value: /persistent_message
   maxRequestSize: 6e+7
   rateLimit:
     tokens: 10
