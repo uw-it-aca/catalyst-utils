@@ -55,6 +55,7 @@ exclude = [
 
 [tool.ruff.lint]
 ignore = [
+    "BLE001",
     "PERF402",
     "RUF012",  # allow mutable class attributes
 ]
