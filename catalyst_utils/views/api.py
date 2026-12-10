@@ -66,17 +66,22 @@ class SurveyList(APIView):
             owned_surveys = Survey.objects.by_owner(self.person)
             netid_surveys = Survey.objects.by_netid_admin(self.person)
             admin_surveys = Survey.objects.by_administrator(self.person)
+
+            data = {
+                'owned_surveys': self.sorted_tools(
+                    [s.json_data() for s in owned_surveys]),
+                'netid_surveys': self.sorted_tools(
+                    [s.json_data() for s in netid_surveys]),
+                'admin_surveys': self.sorted_tools(
+                    [s.json_data() for s in admin_surveys]),
+            }
+
         except Person.DoesNotExist:
             return self.json_response(status=204)
-
-        data = {
-            'owned_surveys': self.sorted_tools(
-                [s.json_data() for s in owned_surveys]),
-            'netid_surveys': self.sorted_tools(
-                [s.json_data() for s in netid_surveys]),
-            'admin_surveys': self.sorted_tools(
-                [s.json_data() for s in admin_surveys]),
-        }
+        except Exception as ex:
+            logger.error(
+                f'Error getting surveys for {UserService().get_user()}: {ex}')
+            return self.json_response(status=500)
 
         return self.json_response(data)
 

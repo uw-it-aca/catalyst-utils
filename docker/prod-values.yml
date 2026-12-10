@@ -7,11 +7,31 @@ gateway:
     - catalysttools.washington.edu
     - solstice.uw.edu
   redirectToFirstHostname: true
+  paths:
+    - type: Exact
+      value: /
+    - type: Exact
+      value: /metrics
+    - value: /api/v1/survey
+    - value: /static
+    - value: /saml
+    - value: /support
+    - value: /persistent_messagemanage
+    - value: /persistent_messageapi
   maxRequestSize: 6e+7
   rateLimit:
     tokens: 10
     tokensPerFill: 10
     fillInterval: 1s
+proxyServer:
+  enabled: true
+  locations: |
+    location /static/ {
+      alias /static/;
+      expires 1y;
+      add_header Cache-Control "public, immutable";
+      access_log off;
+    }
 lifecycle:
   enabled: true
   preStop:

@@ -7,11 +7,12 @@ INSTALLED_APPS += [
     'supporttools',
     'userservice',
     'persistent_message',
-    'rc_django',
+    'django_user_agents',
 ]
 
 MIDDLEWARE += [
     'userservice.user.UserServiceMiddleware',
+    'django_user_agents.middleware.UserAgentMiddleware',
 ]
 
 TEMPLATES[0]['OPTIONS']['context_processors'] += [
